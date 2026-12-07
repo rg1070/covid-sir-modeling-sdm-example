@@ -1,0 +1,149 @@
+{UTF-8}
+Average Duration of Illness=10
+	~	Day
+	~		|
+
+Contact Rate=3
+	~	1/Day
+	~		|
+
+Infected= INTEG (Infection Rate-Recovery rate,
+		1)
+	~	People
+	~		|
+
+Infection Rate=Contact Rate*Infectivity*Susceptible*Infected/Total Population
+	~	People/Day
+	~		|
+
+Infectivity=0.05
+	~	Dmnl
+	~		|
+
+Recovered= INTEG (Recovery rate,
+		0)
+	~	People
+	~		|
+
+Recovery rate=Infected/Average Duration of Illness
+	~	People/Day
+	~		|
+
+Susceptible= INTEG (-Infection Rate,
+		9999)
+	~	People
+	~		|
+
+Total Population=10000
+	~	People
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 150
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.125
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,100,2
+10,1,Susceptible,442,216,46,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,Infected,797,216,46,26,3,3,0,16,-1,0,0,0,0-0-0,0-0-0,||U|0-0-0,0,0,0,0,0,0
+10,3,Recovered,1126,217,46,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,4,6,1,100,0,0,22,0,192,0,-1--1--1,,1|(550,216)|
+1,5,6,2,4,0,0,22,0,192,0,-1--1--1,,1|(688,216)|
+11,6,0,619,216,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,7,Infection Rate,619,250,53,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,8,10,2,100,0,0,22,0,192,0,-1--1--1,,1|(899,216)|
+1,9,10,3,4,0,0,22,0,192,0,-1--1--1,,1|(1023,216)|
+11,10,0,961,216,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,11,Recovery rate,961,250,52,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,12,Contact Rate,435,393,49,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,13,Infectivity,590,389,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,14,Total Population,778,390,61,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,15,Average Duration of Illness,1082,404,65,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,16,12,7,1,0,43,0,0,192,0,-1--1--1,,1|(480,322)|
+1,17,13,7,0,0,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,18,14,7,1,0,43,0,0,192,0,-1--1--1,,1|(740,310)|
+1,19,15,11,0,0,45,0,0,192,0,-1--1--1,,1|(0,0)|
+1,20,1,6,1,0,43,0,0,192,0,-1--1--1,,1|(525,148)|
+1,21,2,6,1,0,43,0,0,192,0,-1--1--1,,1|(721,144)|
+1,22,2,10,1,0,43,0,0,192,0,-1--1--1,,1|(919,127)|
+12,23,0,532,180,80,40,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+B1
+12,24,0,708,178,80,40,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+R1
+12,25,0,888,165,80,40,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+B2
+12,26,0,582,549,100,39,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+R1 contagion: reinforcing
+12,27,0,811,546,80,40,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+B1 depletion: balancing
+12,28,0,1006,548,80,40,8,7,0,42,-1,0,0,0,0-0-0,0-0-0,Arial Black|10||0-0-0,0,0,0,0,0,0
+B2 recovery: balancing
+12,29,0,580,613,81,54,8,7,0,0,-1,0,0,0,0,0,256,0,0,0
+More Infected raises the Infection Rate, which adds more Infected. This drives the early exponential growth.
+12,30,0,814,614,81,53,8,7,0,0,-1,0,0,0,0,0,256,0,0,0
+The Infection Rate drains Susceptible, and fewer Susceptible lowers the Infection Rate. This is what ends the epidemic.
+12,31,0,1004,590,81,26,8,7,0,0,-1,0,0,0,0,0,256,0,0,0
+More Infected raises the Recovery Rate, which drains Infected.
+///---\\\
+:L<%^E!@
+1:Distancing.vdfx
+1:Baseline.vdfx
+4:Time
+5:Recovered
+9:Distancing
+19:100,0
+24:0
+25:150
+26:150
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+130:1
+129:1
+42:1
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
+128:0
